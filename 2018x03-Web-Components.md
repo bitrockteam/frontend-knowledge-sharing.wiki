@@ -92,7 +92,11 @@ class Hello extends HTMLElement {
   
   connectedCallback(){
     // The <slot> element is where elements added from the markup will be injected in the Shadow DOM
+    // <style> defined in the Shadow DOM will not be applied to the parent document
     this.SD.innerHTML = `
+      <style>
+        p { border: 1px dashed #333 }
+      </style>
       <p>Hello <slot></slot>!</p>
     `;
   }
@@ -106,9 +110,38 @@ class Hello extends HTMLElement {
 ```
 
 ### LitHTML
-[LitHTML](https://github.com/Polymer/lit-html) is a small React-like library on top of Web standards which provides smart functionality to HTML templates, you can learn more with the video below:
-
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/Io6JjgckHbg" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+[LitHTML](https://github.com/Polymer/lit-html) is a small React-like library on top of Web standards which provides smart functionality to HTML templates, you can learn more with [this video](https://www.youtube.com/watch?v=Io6JjgckHbg&t=448s).
 
 is not strictly related to Web Components but it can act as a template engine for them.
+
+### lit-element
+It's a [base class](https://github.com/Polymer/lit-element) that extends standard Web Components and adds LitHTML for the view and also some new custom lifecycle callbacks.
+
+```bash
+yarn add @polymer/lit-element
+```
+```javascript
+import { LitElement, html } from '@polymer/lit-element';
+
+class MyElement extends LitElement {
+  // Shortcut to define observed attributes and a basic type-checking
+  static get properties() {
+    return {
+      name: String
+    }
+  }
+  
+  // This methods MUST always return a LitHTML template, and will be invoked automatically
+  // on mounting and each time and observed property will change, and it will receive 
+  _render(props) {
+    return html`
+      <style>
+        p { border: 1px dashed #333 }
+      </style>
+      <p>Hello ${props.name}!</p>
+    `;
+  }
+}
+
+customElements.define('my-element', MyElement);
+```
