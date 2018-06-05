@@ -104,3 +104,11 @@ class Hello extends HTMLElement {
   <b>Bitrock</b>
 </hello-element>
 ```
+
+### LitHTML
+[LitHTML](https://github.com/Polymer/lit-html) is a small React-like library on top of Web standards which provides smart functionality to HTML templates, you can learn more with the video below:
+
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/Io6JjgckHbg" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
+is not strictly related to Web Components but it can act as a template engine for them.
