@@ -1,0 +1,78 @@
+The Web Components (v1) definition is built mainly from two W3C specifications:
+
+* Custom Elements
+* Shadow DOM
+
+### Custom Elements
+Creating a simple Custom Element, using ES2015 template literal to generate the component structure:
+
+```javascript
+// hello-ce.js
+class Hello extends HTMLElement {
+  // Lifecycle event invoked when the element in appended in a DOM node
+  connectedCallback(){
+    this.innerHTML = `<p>Hello Bitrock!</p>`
+  }
+}
+
+// Custom elements tag name MUST have a dash in between
+customElements.define('hello-element', Hello);
+```
+beware that the Custom Elements registry is a **global** entity for the current domain, so you must pay attention to not register two different elements with the same tag name, check the styleguide for a related solution.
+
+then in .html file you simply use it like a regular tag:
+
+```html
+<!-- page.html -->
+<script src="hello-ce.js"></script>
+
+<hello-element></hello-element>
+```
+
+### Adding attributes
+You can easily read an external attributes, but changes to them will not be observed.
+
+```javascript
+// hello-ce.js
+class Hello extends HTMLElement {
+  connectedCallback(){
+    const name = this.getAttribute('name') || 'Bitrock';
+
+    this.innerHTML = `<p>Hello ${name}!</p>`
+  }
+}
+```
+```html
+<!-- page.html -->
+<hello-element name="Databiz"></hello-element>
+```
+
+### Observing attributes
+There is the possibility to observe attribute changes and trigger a reaction, like re-rendering the component template, but it will not be efficient on a larger scale.
+
+```javascript
+// hello-ce.js
+class Hello extends HTMLElement {
+  // Define the attributes you want to observe (good for performance)
+  static get observedAttributes() { 
+    return ['name']; 
+  }
+
+  _render(name = 'Bitrock'){
+    this.innerHTML = `<p>Hello ${name}!</p>`
+  }
+  
+  // Lifecycle event invoked each time an observed attribute changes
+  attributeChangedCallback(name, oldValue, newValue) {
+    this._render(newValue);
+  }
+
+  connectedCallback(){
+    const name = this.getAttribute('name');
+    this._render(name);
+  }
+
+}
+```
+
+### Shadow DOM
