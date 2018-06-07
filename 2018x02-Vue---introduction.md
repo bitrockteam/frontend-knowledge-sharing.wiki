@@ -46,16 +46,28 @@ As you can see we have three main block: <template>, <script>, <style>
 
 ```javascript
 <template>
-  <div>
-    {{ message }}
-  </div>
+  <article>
+  <div>{{comment.timestamp | formatDate}}</div>
+  <p>
+    {{ title }} - {{ comment.message }}
+  </p>
+  </article>
 </template>
 
 <script>
   export default {
     name: 'MyComponent',
+    props: {
+      comment: Object
+    },
+    components: {MyImportedComponent},
+    methods: {
+      getUserName () {
+        return firebase.auth.currentUser.displayName
+      },
+    },
     data: () => ( {
-      message: 'Hello Vue!'
+      title: 'Hello Vue!'
     },
   }
 </script>
