@@ -42,13 +42,13 @@ As you can see we have three main block: <template>, <script>, <style>
 * <script>: Contains all the "js" and the most important things, the declaration of your component 
 * <style>: You can use plain css or scss (like the example) and declare if the style is scoped (only for this component) or not
 
-### component declaratiom
+### Component
 
 ```javascript
 <template>
-<div id="app">
-  {{ message }}
-</div>
+  <div>
+    {{ message }}
+  </div>
 </template>
 
 <script>
@@ -61,5 +61,8 @@ As you can see we have three main block: <template>, <script>, <style>
 </script>
 
 ```
+In a component you can add a "data", it's like a local store.
+And with the {{}} we bind the message saved in the local store to template.
 
+You can find the complete guide on: https://vuejs.org/v2/guide/
 
