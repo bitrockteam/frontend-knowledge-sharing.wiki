@@ -47,14 +47,16 @@ As you can see we have three main block: <template>, <script>, <style>
 ```javascript
 <template>
   <article>
-  <div>{{comment.timestamp | formatDate}}</div>
+  <div>{{comment.timestamp}}</div>
   <p>
     {{ title }} - {{ comment.message }}
   </p>
+  <MyImportedComponent />
   </article>
 </template>
 
 <script>
+  import MyImportedComponent from '@/components/MyImportedComponent'
   export default {
     name: 'MyComponent',
     props: {
@@ -63,7 +65,12 @@ As you can see we have three main block: <template>, <script>, <style>
     components: {MyImportedComponent},
     methods: {
       getUserName () {
-        return firebase.auth.currentUser.displayName
+        ...your function
+      },
+    },
+    computed: {
+      sum () {
+        ...your function
       },
     },
     data: () => ( {
@@ -73,8 +80,13 @@ As you can see we have three main block: <template>, <script>, <style>
 </script>
 
 ```
-In a component you can add a "data", it's like a local store.
-And with the {{}} we bind the message saved in the local store to template.
+* name: Name of your component
+* data: like a local store, you can save your temp data and with the {{}} you bind the message to template.
+* components: To use other components you need in the template you need to import the file and add in this object
+* methods: define here all the methods that you need... already bind in the component instance
+* computed: to avoid too many template expressions with too logic you can define a computed property
 
 You can find the complete guide on: https://vuejs.org/v2/guide/
+https://vuejs.org/v2/api/
+https://vuejs.org/v2/guide/instance.html#Lifecycle-Diagram
 
