@@ -18,7 +18,8 @@ vue-cli create the webpack config for run and build the app.
 Now you have an hot reload server on localhost:8080
 Then find the srv folder and start coding your Vue.js app!
 
-### VUE ESSENTIALS
+## VUE ESSENTIALS
+### .vue file
 Vue is a progressive framework for building user interfaces. 
 Let start with a .vue files
 
@@ -41,6 +42,24 @@ As you can see we have three main block: <template>, <script>, <style>
 * <script>: Contains all the "js" and the most important things, the declaration of your component 
 * <style>: You can use plain css or scss (like the example) and declare if the style is scoped (only for this component) or not
 
+### component declaratiom
 
+```javascript
+<template>
+<div id="app">
+  {{ message }}
+</div>
+</template>
+
+<script>
+  export default {
+    name: 'MyComponent',
+    data: () => ( {
+      message: 'Hello Vue!'
+    },
+  }
+</script>
+
+```
 
 
