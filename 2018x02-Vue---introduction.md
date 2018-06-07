@@ -113,6 +113,8 @@ As you can see we have three main block: <template>, <script>, <style>
 
 
 You can find the complete guide on: https://vuejs.org/v2/guide/
+
 API: https://vuejs.org/v2/api/
+
 Component Lifecycle: https://vuejs.org/v2/guide/instance.html#Lifecycle-Diagram
 
