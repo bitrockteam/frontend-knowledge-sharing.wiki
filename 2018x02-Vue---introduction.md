@@ -88,7 +88,7 @@ As you can see we have three main block: <template>, <script>, <style>
 * methods: define here all the methods that you need... already bind in the component instance
 * computed: to avoid too many template expressions with too logic you can define a computed property
 
-### Basic Directive and
+### Basic Directive
  
 ```javascript
 <template>
