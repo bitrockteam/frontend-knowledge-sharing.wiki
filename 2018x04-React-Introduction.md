@@ -92,6 +92,7 @@ Full guide of component lifecycle:
 - http://projects.wojtekmaj.pl/react-lifecycle-methods-diagram/
 
 ### Props
+You can pass a Props to a component. Props are Read-Only.
 
 ```javascript
 function Welcome(props) {
@@ -108,3 +109,5 @@ function App() {
   );
 }
 ```
+
+Link to components props docs: https://reactjs.org/docs/components-and-props.html
