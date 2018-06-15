@@ -82,8 +82,9 @@ class LifeCycle extends Component {
 
 export default LifeCycle;
 ```
+setState() enqueues changes to the component state and tells React that this component and its children need to be re-rendered with the updated state.
 
-###PureComponent
+#### PureComponent
 React.PureComponent is similar to React.Component. The difference between them is that React.Component doesn’t implement shouldComponentUpdate(), but React.PureComponent implements it with a shallow prop and state comparison.
 
 Full guide of component lifecycle: 
