@@ -16,7 +16,7 @@ npm run dev
 
 vue-cli create the webpack config for run and build the app.
 Now you have an hot reload server on localhost:8080
-Then find the srv folder and start coding your Vue.js app!
+Then find the src folder and start coding your Vue.js app!
 
 ## VUE ESSENTIALS
 ### .vue file
