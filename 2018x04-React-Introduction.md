@@ -90,3 +90,21 @@ React.PureComponent is similar to React.Component. The difference between them i
 Full guide of component lifecycle: 
 - https://reactjs.org/docs/react-component.html
 - http://projects.wojtekmaj.pl/react-lifecycle-methods-diagram/
+
+### Props
+
+```javascript
+function Welcome(props) {
+  return <h1>Hello, {props.name}</h1>;
+}
+
+function App() {
+  return (
+    <div>
+      <Welcome name="Sara" />
+      <Welcome name="Cahal" />
+      <Welcome name="Edite" />
+    </div>
+  );
+}
+```
